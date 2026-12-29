@@ -1,0 +1,230 @@
+{
+  "app": "demo",
+  "publicKey": "gk_public_6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+  "cases": [
+    {
+      "name": "paid, first day",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "active",
+        "daysLeft": 29
+      }
+    },
+    {
+      "name": "paid, last day",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-01-31T12:00:00"
+      },
+      "expected": {
+        "status": "active",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "paid, first extra day",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-02-01T12:00:00"
+      },
+      "expected": {
+        "status": "grace",
+        "daysLeft": 6
+      }
+    },
+    {
+      "name": "paid, last extra day",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-02-07T12:00:00"
+      },
+      "expected": {
+        "status": "grace",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "paid, after the extra days",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-02-08T12:00:00"
+      },
+      "expected": {
+        "status": "ended",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "paid, no extra days allowed",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-02-01T12:00:00",
+        "graceDays": 0
+      },
+      "expected": {
+        "status": "ended",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "trial, last day",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoidHJpYWwiLCJlbmRzT24iOiIyMDI3LTAxLTEwIiwiaXNzdWVkQXQiOjE3OTg4MDQ4MDB9.rbrVStt3ElMm78409Thov5eAzoY5FASlzL_KUP4hV13JtmAb4DT6bH-FFWfIxyssuiC4HyM0NPwUMVNreRzSAg",
+      "options": {
+        "now": "2027-01-10T12:00:00"
+      },
+      "expected": {
+        "status": "active",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "trial, day after",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoidHJpYWwiLCJlbmRzT24iOiIyMDI3LTAxLTEwIiwiaXNzdWVkQXQiOjE3OTg4MDQ4MDB9.rbrVStt3ElMm78409Thov5eAzoY5FASlzL_KUP4hV13JtmAb4DT6bH-FFWfIxyssuiC4HyM0NPwUMVNreRzSAg",
+      "options": {
+        "now": "2027-01-11T12:00:00"
+      },
+      "expected": {
+        "status": "ended",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "right device",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMCwiZGV2aWNlIjoiZGV2aWNlLTEifQ.A7hFa9ygWPKFBmJgl60qNp1gR7LbAOmmGdL2jnfWtDhQyUvSywRnCm_P2ZMAXugvWsb7s-DTva8yjhaJpAnNCQ",
+      "options": {
+        "now": "2027-01-02T12:00:00",
+        "device": "device-1"
+      },
+      "expected": {
+        "status": "active",
+        "daysLeft": 29
+      }
+    },
+    {
+      "name": "wrong device",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMCwiZGV2aWNlIjoiZGV2aWNlLTEifQ.A7hFa9ygWPKFBmJgl60qNp1gR7LbAOmmGdL2jnfWtDhQyUvSywRnCm_P2ZMAXugvWsb7s-DTva8yjhaJpAnNCQ",
+      "options": {
+        "now": "2027-01-02T12:00:00",
+        "device": "device-2"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "wrong_device"
+      }
+    },
+    {
+      "name": "device not given",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMCwiZGV2aWNlIjoiZGV2aWNlLTEifQ.A7hFa9ygWPKFBmJgl60qNp1gR7LbAOmmGdL2jnfWtDhQyUvSywRnCm_P2ZMAXugvWsb7s-DTva8yjhaJpAnNCQ",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "wrong_device"
+      }
+    },
+    {
+      "name": "wrong app",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJvdGhlciIsImN1c3RvbWVyIjoiQ2Fmw6kg24HYp9iz2bnZhCDwn4-gIiwidHlwZSI6InBhaWQiLCJlbmRzT24iOiIyMDI3LTAxLTMxIiwiaXNzdWVkQXQiOjE3OTg4MDQ4MDB9.HH9XbODNngHNvGYvf8uJcCfgANsZ2g0DnPrAL7otEbnThj9zD7efoQPSgsBJfyF_vyRu-TAuvnfmX2pgQ7V7Cw",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "wrong_app"
+      }
+    },
+    {
+      "name": "changed end date",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwOTktMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "name": "signed with another key",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.PXzIlozSP4OIKdjfnBxrfyz8Tlaa7LenT2M3s5t1GuKjuCbpUx8oJPX1j7OwD3VKDG8FUC8oG-WP8XaAe41PCA",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "name": "no signature",
+      "license": "eyJhbGciOiJub25lIn0.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "random text",
+      "license": "hello",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "empty",
+      "license": "",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "invalid",
+        "reason": "missing"
+      }
+    },
+    {
+      "name": "spaces and line breaks",
+      "license": "  eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZ\r\n W1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ\n",
+      "options": {
+        "now": "2027-01-02T12:00:00"
+      },
+      "expected": {
+        "status": "active",
+        "daysLeft": 29
+      }
+    },
+    {
+      "name": "clock before the license was made",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2026-12-25T12:00:00"
+      },
+      "expected": {
+        "status": "clock_changed",
+        "daysLeft": 0
+      }
+    },
+    {
+      "name": "clock moved back after use",
+      "license": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJkZW1vIiwiY3VzdG9tZXIiOiJDYWbDqSDbgdin2LPZudmEIPCfj6AiLCJ0eXBlIjoicGFpZCIsImVuZHNPbiI6IjIwMjctMDEtMzEiLCJpc3N1ZWRBdCI6MTc5ODgwNDgwMH0.rfx0fcDBDUg1MLWOtxtKjMA2Ub55jjJHl0SfS_DmnBiDoc_xbQ6Cz48LDlsYePbaqC4ueKiqX0obOoJQAfoNBQ",
+      "options": {
+        "now": "2027-01-20T12:00:00",
+        "lastSeen": 1803902400000
+      },
+      "expected": {
+        "status": "clock_changed",
+        "daysLeft": 0
+      }
+    }
+  ]
+}

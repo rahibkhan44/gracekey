@@ -1,0 +1,60 @@
+{
+  "name": "gracekey",
+  "version": "0.1.0",
+  "description": "App licenses and free trials that work offline and give late payers a few extra days.",
+  "keywords": [
+    "license",
+    "license-key",
+    "licensing",
+    "trial",
+    "offline",
+    "grace-period",
+    "tauri",
+    "electron",
+    "ed25519"
+  ],
+  "license": "MIT",
+  "author": "Rahib Khan",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "gracekey": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sign": {
+      "types": "./dist/sign.d.ts",
+      "default": "./dist/sign.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahibkhan44/gracekey.git"
+  },
+  "homepage": "https://github.com/rahibkhan44/gracekey#readme",
+  "bugs": {
+    "url": "https://github.com/rahibkhan44/gracekey/issues"
+  }
+}
