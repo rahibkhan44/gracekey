@@ -8,6 +8,8 @@ App licenses and free trials that don't lock out your customer the day a payment
 - **Any JavaScript app.** Tauri, Electron or a web view. The core uses no framework.
 
 > Version 0.1. It is new, so try it with a test app first.
+>
+> **Not on npm yet.** The `npm` and `npx` commands below will work once it is published. Until this note is gone, please do not install a package called `gracekey` from npm.
 
 ## Set it up with an AI assistant
 
