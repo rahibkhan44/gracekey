@@ -4,3 +4,9 @@ dist/
 
 # never commit a signing key
 *.private.key
+
+# .NET
+bin/
+obj/
+*.nupkg
+*.snupkg
