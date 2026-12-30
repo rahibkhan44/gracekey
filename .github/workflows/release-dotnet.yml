@@ -1,0 +1,61 @@
+name: release-dotnet
+
+# Publishes the .NET package to nuget.org with Trusted Publishing, so no API key is stored.
+# The nuget.org policy uses this file's name. Renaming the file breaks publishing.
+# The version comes from dotnet/src/GraceKey/GraceKey.csproj.
+
+on:
+  workflow_dispatch:
+
+concurrency: release-dotnet
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    # Windows, so the tests also run on .NET Framework.
+    runs-on: windows-latest
+    permissions:
+      id-token: write # lets nuget.org check that this workflow is really ours
+      contents: write # creates the tag and the GitHub release
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet test dotnet/test/GraceKey.Tests -c Release
+
+      - name: Pack
+        id: pack
+        run: |
+          dotnet pack dotnet/src/GraceKey -c Release -o artifacts -p:ContinuousIntegrationBuild=true
+          echo "version=$(dotnet msbuild dotnet/src/GraceKey -getProperty:Version | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
+      # Just before the push, because the key only lives for an hour.
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: Rahib-Khan
+
+      # The symbols package next to it is sent too.
+      - name: Push to NuGet
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: dotnet nuget push "artifacts/GraceKey.$VERSION.nupkg" --api-key "$NUGET_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          tag="dotnet-v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag already exists"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "GraceKey for .NET $VERSION" \
+              --notes "Install: \`dotnet add package GraceKey --version $VERSION\`. See the [.NET guide](https://github.com/$GITHUB_REPOSITORY/tree/$tag/dotnet)."
+          fi

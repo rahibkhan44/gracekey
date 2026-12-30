@@ -6,6 +6,7 @@ App licenses and free trials that don't lock out your customer the day a payment
 - **Extra days.** When paid time ends, the app keeps working for 7 more days. After that, you make it read-only.
 - **Any payment method.** Cash, bank transfer or card: you get paid, then you send a license.
 - **Any JavaScript app.** Tauri, Electron or a web view. The core uses no framework.
+- **.NET apps too.** See [GraceKey for .NET](dotnet/README.md). The same license works in both.
 
 > Version 0.1. It is new, so try it with a test app first.
 >

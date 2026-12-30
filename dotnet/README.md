@@ -11,6 +11,10 @@ App licenses and free trials that don't lock out your customer the day a payment
 
 ## 1. Create your keys (once)
 
+```sh
+dotnet add package GraceKey
+```
+
 Run this in a small console project on your own computer, not in your app:
 
 ```csharp
