@@ -19,7 +19,7 @@ public sealed class GraceKeyOptions
         App = app;
         Keys = Array.ConvertAll(publicKeys, key =>
             TextCodec.ReadKey(key, License.PublicPrefix) ?? throw new ArgumentException(
-                $"GraceKey: a public key must start with \"{License.PublicPrefix}\"", nameof(publicKeys)));
+                $"GraceKey: this is not a complete public key. It must start with \"{License.PublicPrefix}\"", nameof(publicKeys)));
     }
 
     /// <summary>Your app's name.</summary>

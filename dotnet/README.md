@@ -95,6 +95,15 @@ GraceKey only gives you the answer. Your app decides what to block. Please let c
 
 If a device's clock was far ahead once and is then corrected, the app shows `ClockChanged`. Send that customer a new license and it works again.
 
+## Using an AI coding agent?
+
+The package includes a short [skill](https://github.com/rahibkhan44/gracekey/blob/main/dotnet/src/GraceKey/skills/gracekey-usage/SKILL.md) that shows an agent how to use it safely. To copy it into your repository:
+
+```sh
+dotnet tool install --global dotnet-package-skills --prerelease
+dotnet-package-skills install
+```
+
 ## Limits
 
 - **You cannot cancel a license early.** There is no server, so it works until its last day. Use short periods, such as one month.

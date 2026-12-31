@@ -17,10 +17,10 @@
 
   <PropertyGroup>
     <PackageId>GraceKey</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Rahib Khan</Authors>
     <Description>App licenses and free trials that work offline and give late payers a few extra days.</Description>
-    <PackageTags>license;license-key;licensing;trial;offline;grace-period;ed25519;wpf;winforms;maui</PackageTags>
+    <PackageTags>license;license-key;licensing;software-licensing;trial;free-trial;subscription;offline;grace-period;ed25519;wpf;winforms;maui</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/rahibkhan44/gracekey</PackageProjectUrl>
@@ -34,6 +34,8 @@
     <!-- Ed25519 is not built in on every target. This library is fully managed, so there are no native files to ship. -->
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="System.Text.Json" Version="8.0.5" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
+    <!-- Guidance for AI coding agents, in the format of agentskills.io. "dotnet-package-skills install" copies it into a repository. -->
+    <None Include="skills/**/*" Pack="true" PackagePath="skills/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
     <InternalsVisibleTo Include="GraceKey.Tests" />
   </ItemGroup>
